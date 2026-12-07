@@ -97,6 +97,17 @@ h2{
 #mobile-controls button:active{
     background:#777;
 }
+#rotate-btn,
+#harddrop-btn{
+    width:100%;
+    height:40px;
+    margin-bottom:5px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    background:#444;
+    color:white;
+}
 </style>
 </head>
 <body>
@@ -119,22 +130,26 @@ h2{
 <h2>Hold (C)</h2>
 <canvas id="hold" width="120" height="120"></canvas>
 </div>
-
 <div class="box">
-← → 移動<br>
-↓ 落下<br>
-↑ 回転<br>
-Space ハードドロップ<br>
-C ホールド
-</div>
-<div id="mobile-controls">
-    <button onclick="moveLeft()">◀</button>
-    <button onclick="playerRotate()">↻</button>
-    <button onclick="moveRight()">▶</button>
+    <button id="rotate-btn"
+            onclick="playerRotate()">
+        ↻ 回転
+    </button>
 
-    <button onclick="drop()">▼</button>
-    <button onclick="hardDrop()">⬇</button>
-    <button onclick="hold()">HOLD</button>
+    <button id="harddrop-btn"
+            onclick="hardDrop()">
+        ⬇ 落下
+    </button>
+</div>
+
+<div id="mobile-controls">
+<button onclick="moveLeft()">◀</button>
+<button
+ontouchstart="startSoftDrop()"
+ontouchend="stopSoftDrop()">
+▼
+</button>
+<button onclick="moveRight()">▶</button>
 </div>
 </div>
 
@@ -151,7 +166,7 @@ function resizeGame(){
     const w = window.innerWidth;
     const h = window.innerHeight;
 
-    const scaleX = (w * 0.98) / 300;
+    const scaleX = (w * 1) / 300;
     const scaleY = (h * 0.65) / 600;
 
     const scale = Math.max(
@@ -559,7 +574,26 @@ function moveRight(){
     }
 
 }
+let downInterval = null;
 
+function startSoftDrop(){
+
+    drop();
+
+    downInterval = setInterval(
+        drop,
+        80
+    );
+}
+
+function stopSoftDrop(){
+
+    clearInterval(
+        downInterval
+    );
+
+    downInterval = null;
+}
 function hardDrop(){
 
     while(!collide(arena,player)){
