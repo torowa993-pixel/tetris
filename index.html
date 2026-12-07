@@ -64,20 +64,7 @@ h2{
 .box{
     margin-bottom:15px;
 }
-#mobile-controls{
-    position:fixed;
-    bottom:10px;
-    left:50%;
-    transform:translateX(-50%);
 
-    width:300px;
-
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:6px;
-
-    z-index:1000;
-}
 
 #mobile-controls{
     position:fixed;
@@ -107,6 +94,23 @@ h2{
     border-radius:8px;
     background:#444;
     color:white;
+}
+#mobile-controls button{
+    width:100%;
+    height:55px;
+
+    font-size:24px;
+    font-weight:bold;
+
+    border:none;
+    border-radius:10px;
+
+    background:#444;
+    color:white;
+
+    touch-action:manipulation;
+
+    -webkit-tap-highlight-color:transparent;
 }
 </style>
 </head>
@@ -143,13 +147,27 @@ h2{
 </div>
 
 <div id="mobile-controls">
-<button onclick="moveLeft()">◀</button>
+
 <button
+onclick="moveLeft()"
+ontouchstart="moveLeft()">
+◀
+</button>
+
+<button
+onclick="drop()"
 ontouchstart="startSoftDrop()"
-ontouchend="stopSoftDrop()">
+ontouchend="stopSoftDrop()"
+ontouchcancel="stopSoftDrop()">
 ▼
 </button>
-<button onclick="moveRight()">▶</button>
+
+<button
+onclick="moveRight()"
+ontouchstart="moveRight()">
+▶
+</button>
+
 </div>
 </div>
 
@@ -167,7 +185,7 @@ function resizeGame(){
     const h = window.innerHeight;
 
     const scaleX = (w * 1) / 300;
-    const scaleY = (h * 0.65) / 600;
+    const scaleY = (h * 0.85) / 600;
 
     const scale = Math.max(
         0.8,
