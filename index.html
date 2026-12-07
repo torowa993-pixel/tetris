@@ -413,22 +413,37 @@ function findPieceType(mat){
 
 function sweep(){
 
-    outer:
-    for(let y=arena.length-1;y>=0;y--){
+    let lines = 0;
 
-        for(let x=0;x<arena[y].length;x++){
-            if(arena[y][x]===0){
-                continue outer;
+    for(let y=arena.length-1; y>=0; y--){
+
+        let full = true;
+
+        for(let x=0; x<COLS; x++){
+
+            if(arena[y][x] === 0){
+                full = false;
+                break;
             }
+
         }
 
-        const row=arena.splice(y,1)[0].fill(0);
-        arena.unshift(row);
+        if(full){
 
-        y--;
+            arena.splice(y,1);
 
-        player.score+=100;
+            arena.unshift(
+                new Array(COLS).fill(0)
+            );
+
+            lines++;
+
+            y++; // 重要
+        }
+
     }
+
+    player.score += lines * 100;
 
     updateScore();
 }
